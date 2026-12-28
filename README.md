@@ -1,5 +1,7 @@
 # Two Clocks Separate Chosen and Random Order in the Secretary Problem with Predictions
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25707060)
+
 **Independent AI-assisted preprint · 2026-12-28** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Scheduling only the predicted winner at one of two times guarantees 0.308 with smooth consistency for all sizes. Perfectly consistent random order cannot guarantee 0.307. This separates the models without determining the chosen order optimum.
