@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{.125in}
+\setlength{\textheight}{8.75in}
+\setlength{\topmargin}{-.5in}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\Prb}{\mathbb P}
+\title{Two Clocks Separate Chosen and Random Order\\in the Secretary Problem with Predictions}
+\author{Yuanhongde Wang}
+\date{Independent preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a decision maker use individual value predictions to schedule interviews
+and guarantee more than in random order, while remaining perfectly consistent?
+We give a positive answer. Only the predicted winner needs a special clock:
+it rings at $0.4$ or $0.68$. For all input sizes the resulting expected
+competitive ratio is at least $0.308$, with the usual smooth improvement for
+accurate predictions. This exceeds the known random-order ceiling. We include
+a self-contained proof of a sufficient random-order bound using a prior
+supported on just three counts. The proofs use finite rational certificates.
+\end{abstract}
+
+\section{Question and result}
+An instance consists of $n\ge1$ labeled candidates, with arbitrary nonnegative
+values $v_i$ and predictions $\hat v_i$. The predictions are known at the start.
+On seeing an identity and its value we may accept it, ending the process,
+or reject it forever. Not selecting gives zero. The instance is fixed before
+the random choices. Write $\opt=\max_i v_i$ and let $X$ be the value obtained.
+In ROSP the arrival order is uniformly random. In COSP we can instead choose
+a random schedule using the predictions but not the values.
+The robustness is the largest uniform $r$ such that $\E X\ge r\opt$;
+perfect consistency requires an optimum with probability one on exact predictions.
+Define $\epsilon=\max_i|1-\hat v_i/v_i|$, taking the error at a zero
+value to be zero for a zero prediction and infinite otherwise.
+
+Karisani et al.~\cite{K} ask about separation in Section 1.3, p.~86:7,
+and discuss randomizing the predicted winner's time on pp.~86:4--5.
+The relevant comparison is under consistency: absent any such constraint
+one could ignore the predictions, and constant predictions with randomly
+relabeled values remove the benefit of scheduling.
+\begin{theorem}\label{thm}
+In COSP there is a randomized rule, using only a highest prediction and
+its identity, with
+\[
+ \E X\ \ge\ \max\{0.308,(1-\epsilon)/(1+\epsilon)\}\,\opt
+\]
+for every instance, using the limiting convention at infinity.
+In ROSP no perfectly consistent rule guarantees $0.307$ uniformly,
+even with every prediction. Thus the separation also holds if both models
+are required to provide the displayed error-dependent term.
+\end{theorem}
+
+The COSP guarantee of \cite{K} was $0.262$, and Yiming~\cite{Y} gives
+$0.229$ with scheduling. For random order Balkanski et al.~\cite[Theorem 1]{B}
+give bounds $0.306$ and $0.307$. Chen and Tang~\cite[Theorems 2.2--2.3
+and Proposition B.1]{C} identify the optimum near $0.30607644$.
+We use their idea of separating out large values, and their sentinel
+obstruction in the converse. We need neither the optimal sentinel policy
+nor their numerical evaluation. Our contribution is the chosen-order
+lower bound and hence the strict comparison, not a sharper random-order
+upper bound. We do not determine the COSP optimum.
+
+\section{A two-point schedule}
+Fix a deterministic tie order for values and choose a predicted winner $s$
+by any fixed tie rule. All decimals in the proof are exact. Set
+\[
+ r=.308,\quad a=.246,\quad c=.4,\quad b=.68,\quad
+ w=.45,\quad p=.16,\quad d=.56.
+\]
+Schedule $s$ at $x=c$ with probability $w$ and at $x=b$ otherwise;
+write $w_c=w,\ w_b=1-w$. All others have independent uniform clocks
+on $[0,1]$, independent of this choice. Draw fresh coins as needed.
+In particular
+\[
+ \E x-a=r=(1-w)d.
+\]
+Put $\theta=(1-r)/(1+r)$, $U=\hat v_s/(1-\theta)$ and $L=rU$.
+Call a value above $U$ large; all others are ordinary.
+A record beats every previous member of the specified stream,
+including those rejected. Use these instructions while still active:
+\begin{enumerate}
+\item Until the first large value, ignore ordinary arrivals before $s$
+but remember their maximum. If $s$ arrives ordinary in this phase,
+accept it unconditionally when $v_s\ge L$.
+Otherwise accept it only if a record, with probability $u_c=0$ or $u_b=d$
+according to its clock. After rejecting $s$, accept the next ordinary
+record among all values if encountered before a large value.
+\item Starting with the first large value, process only the large stream.
+For a record other than $s$, accept if its time is at least $a$ when
+it is the first large arrival, or at least $c$ otherwise.
+For a large $s$, accept only on a record, with probability
+$q_c=p$ or $q_b=1$, even if it is the first large arrival.
+Ignore ordinary candidates in this phase, including an ordinary $s$.
+\end{enumerate}
+If $\epsilon\le\theta$, then all values are ordinary and
+$v_s\ge\hat v_s/(1+\theta)=L$. Thus $s$ is selected and gives the
+error-dependent guarantee by
+$(1+\epsilon)v_s\ge\hat v_s\ge(1-\epsilon)\opt$.
+It remains to prove robustness. In particular, all arguments below use
+fixed values, not a distributional model for errors.
+
+\section{No large values}
+If $v_s\ge L$ the reward is at least $r\opt$. Otherwise, if $s$ is
+best it is selected with probability $(1-w)d$. Suppose another candidate
+is best, and let $h$ count the others strictly above $s$ excluding that best
+candidate, in the tie order. Conditional on the best arriving at $t>x$,
+if none of these $h$ arrived earlier, the chance to win is $1-u_x$.
+Otherwise the highest among them seen by $t$ must have arrived before $x$
+for us to win, and this suffices: it rules out accepting $s$ and any
+intervening record. Its conditional time is uniform on $[0,t]$. Thus success
+has probability
+\[
+ P_h=\sum_{x=c,b} w_x\int_x^1
+ \left[(1-u_x)(1-t)^h+\frac{x}{t}\big(1-(1-t)^h\big)\right]dt .
+\]
+Write $F=\sum_x w_x x\log(1/x)>.309$.
+Here and below a rational lower bound for $\log(1/y)$ is
+$H(y)=\sum_{j=1}^{16}(1-y)^j/j$ for $0<y\le1$, by integrating a
+finite geometric sum. Directly $P_0=.34744$ and $P_1=.3210704$.
+For $h\ge2$, using $1-c/t\ge t-c$ and $1-d-b/t\ge-d$ on the
+respective intervals gives
+\[
+ P_h-F\ge
+ \frac{w(1-c)^{h+2}}{(h+1)(h+2)}
+ -\frac{(1-w)d(1-b)^{h+1}}{h+1}\ge0 .
+\]
+The last comparison holds at $h=2$ and the ratio of the positive term to
+the subtracted term grows by $(1-c)(h+2)/((1-b)(h+3))>1$ per step.
+This proves the ordinary bound.
+
+\section{Large values}
+Here we lower bound the probability of selecting the best itself.
+We first remove $s$ and consider only other large values, called regular
+in this section. Consider the large-stream rule alone, without ordinary
+stops. For $m$ regular candidates and $t\ge c$, let $W_m(t)$ be the
+probability of no selection before $t$ \emph{and} at least one arrival
+before $t$. Let $S_m(t)=(1-t)^m+W_m(t)$ be the survival probability.
+
+\begin{lemma}\label{surv}
+For every $m\ge0$,
+\begin{align*}
+ W_m(t)&=\frac c t\big(1-(1-t)^m\big)
+ -\frac{c-a}{t-a}\big((1-a)^m-(1-t)^m\big)\\
+ &=\sum_{j=0}^{m-1}\big[c-(c-a)(1-a)^{m-1-j}\big](1-t)^j .
+\end{align*}
+In particular $c/t-2(1-a)^m\le W_m(t)\le c/t$, and
+$S_m(c)\ge1-(1-a)^m$.
+\end{lemma}
+\begin{proof}
+Given $k>0$ arrivals before $t$, survival requires both that the first
+came before $a$ and that the best of the $k$ came before $c$. These
+conditions suffice. Conditional on the set, the $k$ times are independent
+uniform on $[0,t]$. The probability is therefore
+$c/t-((c-a)/t)(1-a/t)^{k-1}$. Averaging over the positive counts of a
+binomial with parameters $m,t$ gives the first formula; two geometric
+sums give the second. The bounds follow directly, using $t\ge c>a$.
+\end{proof}
+
+\paragraph{Ordinary distinguished candidate.}
+Suppose the best is regular and there are $m$ other regular candidates.
+For a lower bound charge a failure whenever $s$ precedes every large
+candidate. Otherwise no ordinary selection can intervene. The resulting
+success probability is
+\[
+ B_m=\sum_x w_x\int_a^x (1-t)^m\,dt+\int_c^1 W_m(t)\,dt .
+\]
+Indeed, a best arrival that is first must come in $[a,x)$, whereas for
+a nonfirst best at $t\ge c$ survival implies a prior arrival before $a$,
+hence before either clock.
+
+\paragraph{Large distinguished candidate.}
+If $s$ itself is best and there are $m$ regular candidates, success is
+\[
+ T_m=\sum_x w_x q_x S_m(x).
+\]
+Otherwise use the same $m$ as for $B_m$, and split these $m$ into $h$
+above $s$ and $l=m-h$ below it. Success is exactly
+\begin{equation}\label{cross}
+ C_{m,h}= B_m+\sum_x w_x\int_x^1(1-t)^h
+ \big[(1-q_x)S_l(x)-W_l(t)\big]\,dt .
+\end{equation}
+To see this, condition on the regular best's time $t$. Before $x$ nothing
+changes. For $t>x$, if any of the $h$ arrived before $t$, the best prior
+regular candidate outranks $s$. Success requires this prior maximum to
+have arrived before $c$: otherwise it is accepted if still active.
+When it arrived before $c$, it prevents selecting $s$, and survival
+requires precisely that the first regular arrival was before $a$.
+Thus the contribution of this case is unchanged. If none of the $h$
+arrived before $t$, an event of probability $(1-t)^h$, the old conditional
+contribution was $W_l(t)$: a first arrival at $t>x$ could not win.
+Now $s$ is a record at $x$ if reached, and rejection protects us from
+all remaining lower candidates up to $t$. This gives the replacement in
+\eqref{cross}. In particular a rejected large $s$ is not deleted from
+the record history.
+
+\subsection{Finite certificate and uniform tails}
+For clarity we give the full arithmetic prescription for the finite part.
+For $0\le m<20$ the minima are as follows (last column rounded down).
+\[
+\begin{array}{c|c|c|c}
+ &\text{number of tests}&\text{minimizer}&\text{lower bound}\\ \hline
+ B_m&20&0&.308\\
+ T_m&20&3&.31037\\
+ C_{m,h},\ 0\le h\le m&210&(5,0)&.31094
+\end{array}
+\]
+These are finite rational comparisons, not a sample of input distributions.
+Here is reproducible pseudocode; all sums with no terms are zero.
+Define $J(i,x)=(1-x)^{i+1}/(i+1)$ and
+\[
+ I(l,h,x)=\sum_{j=0}^{l-1}
+ [c-(c-a)(1-a)^{l-1-j}]J(h+j,x).
+\]
+By Lemma~\ref{surv} this integrates $(1-t)^h W_l(t)$ from $x$ to one.
+For each $m=0,\ldots,19$, evaluate
+\begin{align*}
+ B&=I(m,0,c)+\sum_x w_x[J(m,a)-J(m,x)],\\
+ T&=\sum_x w_xq_x[(1-x)^m+W_m(x)],\\
+ C(h)&=B+\sum_x w_x[(1-q_x)S_{m-h}(x)J(h,x)-I(m-h,h,x)]
+ \quad(0\le h\le m).
+\end{align*}
+Take the minimum in each family. Equivalently clear denominators:
+with $D=500$, $K=232792560$, multiply $B,C$ by $500KD^{m+1}$
+and $T$ by $500D^m$. The integer certificate uses $K$ divisible by
+each index $1,\ldots,20$.
+
+For $m\ge20$ write $z=(1-a)^{20}$ and
+$B_*=cH(c)-2z(1-c)>.36$. Lemma~\ref{surv} implies
+$B_m\ge B_*$ and $T_m\ge(1-w)(c/b-2z)>r$.
+For $C_{m,h}$ use the following exhaustive cases.
+\begin{itemize}
+\item If $h\ge5$, the loss relative to $B_m$ is at most
+$\int_c^1(1-t)^5dt=(1-c)^6/6$, leaving more than $r$.
+\item If $1\le h\le4$, then $l\ge16$. At the early clock the bracket
+in \eqref{cross} is at least $-p-(1-a)^{16}$, and at the late clock
+at least $-1$. Hence
+\[
+ C_{m,h}\ge B_*-w[p+(1-a)^{16}](1-c)^2/2
+ -(1-w)(1-b)^2/2>r.
+\]
+\item If $h=0$, the old integrals from $x$ onward cancel. Dropping
+the nonnegative first-arrival terms leaves
+\[
+ C_{m,0}\ge w(1-p)(1-z)(1-c)
+ +(1-w)\big[cH(c/b)-2z(b-c)\big]>r.
+\]
+\end{itemize}
+This finishes the chosen-order proof.
+
+\section{A sufficient random-order upper bound}
+We give the details to make the comparison independent of imported
+numerical bounds. Following the sentinel reduction and normalized
+recursion of \cite{C}, consider $m$ objects with independent uniform
+times on $[0,1]$ and distinct fixed ranks, observed only by relative
+rank and time. There is also an independent uniform sentinel.
+If it precedes all objects we lose; otherwise it has no effect. The goal
+is to stop at the best object. We reveal the prior but not the count:
+\[
+ (\pi_1,\pi_4,\pi_{12})=(25,56,19)/100 .
+\]
+After the first object, conditional on survival, the eventual sentinel
+time contains no further information and can be simulated privately.
+
+\subsection{An integer upper sum}
+Write $y=1-t$ and normalize by retaining the joint density for a
+specified relative ordering of the first $j$ objects and their ordered
+times, ignoring the sentinel for now. Its contribution for count $m\ge j$
+is $\pi_m\binom mj y^{m-j}$: the ordered time density is divided by $j!$.
+If the current object is a record, its conditional chance of being the
+maximum for that count is $j/m$. The unnormalized stopping reward is thus
+\[
+ A_j(y)=\sum_{m\ge j}\pi_m\binom{m-1}{j-1}y^{m-j}.
+\]
+The unnormalized continuation reward $V_j$ is independent of the
+relative ordering. Indeed $V_{12}=0$ and, backwards for $2\le j\le12$,
+\[
+ G_j(y)=\max\{A_j(y),V_j(y)\}+(j-1)V_j(y),\qquad
+ V_{j-1}(y)=\int_0^y G_j(u)\,du.
+\]
+There are $j$ insertions of the next rank, just one a record; each
+extended prefix already carries its own density. Missing future objects
+contribute zero. This proves the recursion by induction and accounts
+for every ordinal history, even for randomized rules. Defining $G_1$
+likewise, the optimal value is $\int_0^1 yG_1(y)\,dy$, since the sentinel
+must be later than the first arrival.
+
+All functions here are nonnegative and nondecreasing in remaining time.
+Use right endpoints at every recursion on the same grid $i/N$,
+$N=5000$. Induction gives an upper bound. For a short exact certificate,
+start with an array $V[0..N]$ of zeros. For $j=12,11,\ldots,1$
+set $U[0]=0$ and for $i=1,\ldots,N$ compute
+\begin{align*}
+ A&=\sum_{m\ge j}(100\pi_m)\binom{m-1}{j-1}i^{m-j}N^{12-m},\\
+ g&=\max\{A,V[i]\}+(j-1)V[i],\\
+ U[i]&=U[i-1]+\begin{cases}g& j>1,\\ i g&j=1.\end{cases}
+\end{align*}
+Replace $V$ by $U$ after each full sweep. The scale entering sweep $j$
+is $100N^{12-j}$; the last sweep adds two powers of $N$ for integration
+and the sentinel factor. The final integer comparison gives
+\[
+ \frac{V[N]}{100N^{13}}<\frac{30686}{100000}.
+\]
+For reproducibility the reduced numerator and denominator are
+\begin{center}\small\ttfamily
+9364405421207073751841343540973669121932881432477\\
+30517578125000000000000000000000000000000000000000.
+\end{center}
+
+\subsection{From values and labels to the sentinel problem}
+Fix any perfectly consistent ROSP rule at $n=10^6$ and fix distinct
+positive predictions below one, with label $s$ highest. Conditional
+on each permutation, any random arrival times can be generated by
+privately sampling uniform order statistics. Use the rule's conditional
+acceptance probabilities on discrete observed prefixes given no earlier
+acceptance, assigning zero at unreachable histories. Fresh coins with
+these hazards reproduce its law by the chain rule. On a prefix agreeing
+with all predictions the rule must reject before $s$ and take $s$ if
+present: each permutation has positive probability on the correct input.
+
+Consider values raised from their predictions to distinct members of
+$\{(10^6)^k:k=1,2,\ldots\}$. We only raise nonspecial labels and at most
+twelve of them. We explain why numerical information can be removed to
+within $10^{-6}$ in success probability. For each $j=1,\ldots,12$,
+color every $j$-subset of this sequence by a finite vector. Its entries
+are the hazards, rounded down to multiples of $10^{-6}$, on all prefixes
+ending with the $j$th raised arrival, using that subset in each possible
+order, all possible identity prefixes and positions of raises, and
+ordinary values equal to predictions elsewhere. The indexing is independent
+of the subset. There are finitely many colors since $n$ is fixed.
+Pass to an infinite homogeneous subsequence successively for each $j$.
+For completeness, the coloring fact follows by induction: for singletons
+use infinite pigeonholing; for size $j+1$, take a first point and thin
+the later points to an infinite set where adjoining that point to any
+$j$-subset gives one color, using the induction hypothesis. Repeat with
+nested tails and retain infinitely many first points having the same
+associated color. Every tuple of retained points then has that color.
+
+Take the first $m$ members of the resulting subsequence for the raises,
+assigning them by uniform random injection into the nonspecial labels,
+independently of the arrival permutation. This defines a mixture of
+fixed inputs with the prior above. The raised slots and the slot of $s$
+are uniform distinct slots; raised ranks are uniformly permuted and
+the remaining label information can be generated by an independent
+random permutation of all nonspecial labels in arrival order.
+If $s$ precedes every raise, the rule cannot win. Otherwise an ordinal
+simulator can skip all unraised observations and use the common rounded
+hazards at raised arrivals, retaining the full virtual label history.
+Skipping ordinary stops can only help: couple using the same uniforms
+at raises on paths where the original selects the best. On such paths
+no ordinary stop preceded that selection. Rounding down cannot stop
+earlier and loses at most $10^{-6}$ in probability at the unique best
+arrival (condition on the fixed stream and survival up to it).
+
+To implement this simulation in continuous time, divide $[0,1]$ into
+$n$ equal slots for the objects and sentinel. On distinct slots the
+simulator can fill gaps online with unraised labels and infer the entire
+prefix at each object, using the sentinel slot if already observed.
+It need not know $m$ or any future slot. On collisions it may act
+arbitrarily once detected. Conditional on each count the probability
+of a collision is at most $\binom{13}{2}/n$ by a union bound, and
+conditional on no collision the slot law is precisely the discrete law.
+Thus the discrete best-selection probability exceeds the continuous
+upper bound by at most $79/10^6$. Any nonbest value is at most $10^{-6}$
+times the optimum. Averaging the reward ratio therefore gives at most
+\[
+ 30686/100000+80/10^6<.307 .
+\]
+Some fixed input has ratio below $.307$, proving Theorem~\ref{thm}.
+
+\section*{Scope and verification}
+The argument is mathematical with finite exact computations.
+The accompanying Lean file verifies the cleared integer inequalities
+for the finite large-stream cases and the induction for the ordinary
+tail. It does not formalize the probability model, the translation to
+integers, or the full theorem. The Python file uses rational and integer
+arithmetic to reproduce the comparisons, the upper sum and an independent
+small-order enumeration. The enumeration is a check, not a substitute
+for the all-count proof. This independent preprint was prepared with
+AI assistance in literature search, derivation, writing and verification;
+it makes no claim of priority or peer review.
+
+\begin{thebibliography}{9}
+\bibitem{K}
+H. Karisani, M. Daneshvaramoli, H. Beyhaghi, M. Hajiesmaili and C. Musco.
+The Secretary Problem with Predictions and a Chosen Order.
+\emph{ITCS 2026}, LIPIcs 362, article 86.
+DOI: 10.4230/LIPIcs.ITCS.2026.86.
+\bibitem{Y}
+K. Yiming. Secretary Problem with Predictions and Ordering.
+\emph{AISTATS 2026}, PMLR 300, 352--360.
+\bibitem{B}
+E. Balkanski, J. Chatzitheodorou, V. Gkatzelis and D. Yang.
+A Unifying LP Framework for Secretaries with Predictions.
+arXiv:2612.13514.
+\bibitem{C}
+Z. Chen and Z. G. Tang.
+Secretary with Predictions: Optimal Robustness under Perfect Consistency.
+arXiv:2612.14669.
+\end{thebibliography}
+\end{document}

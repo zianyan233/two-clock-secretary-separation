@@ -1,0 +1,7 @@
+base 20 cases; minimum at (0,) = 77/250
+top 20 cases; minimum at (3,) = 19398487637/62500000000
+cross 210 cases; minimum at (5, 0) = 48585193730804787/156250000000000000
+ordinary and infinite tails: passed
+independent cell and order enumeration: 28 equalities passed
+sentinel upper sum: 9364405421207073751841343540973669121932881432477/30517578125000000000000000000000000000000000000000
+all exact checks passed
